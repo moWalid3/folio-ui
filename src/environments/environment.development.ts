@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'https://localhost:7145/api',
+  apiBaseUrl: 'https://library-management-asp.runasp.net/api',
 };
