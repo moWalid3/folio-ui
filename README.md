@@ -33,15 +33,15 @@ Folio is the Angular frontend for a library management system. It provides publi
 
 ## Application routes
 
-| Route | Access | Purpose |
-| --- | --- | --- |
-| `/` | Public | Overview and role-specific activity |
-| `/catalog` | Public | Search and browse the book collection |
-| `/sign-in` | Public | Member sign-in and registration |
+| Route            | Access    | Purpose                               |
+| ---------------- | --------- | ------------------------------------- |
+| `/`              | Public    | Overview and role-specific activity   |
+| `/catalog`       | Public    | Search and browse the book collection |
+| `/sign-in`       | Public    | Member sign-in and registration       |
 | `/catalog-admin` | Librarian | Manage books, authors, and categories |
-| `/loans` | Librarian | Manage circulation and returns |
-| `/members` | Librarian | Manage members and librarian accounts |
-| `/my-account` | Member | View profile and loan history |
+| `/loans`         | Librarian | Manage circulation and returns        |
+| `/members`       | Librarian | Manage members and librarian accounts |
+| `/my-account`    | Member    | View profile and loan history         |
 
 Feature routes are lazy-loaded. Client-side role guards control navigation; the backend must independently authenticate and authorize every protected operation.
 
