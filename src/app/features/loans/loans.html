@@ -1,0 +1,179 @@
+<section class="page-content loans-page">
+  <app-page-heading
+    eyebrow="A BOOK OUT IN THE WORLD"
+    title="Circulation"
+    caption="Every story has a journey. Keep track of them here."
+  >
+    <p-button label="New loan" icon="pi pi-plus" (onClick)="formOpen.update((value) => !value)" />
+  </app-page-heading>
+  @if (error()) {
+    <app-inline-alert [message]="error()" />
+  }
+  @if (formOpen()) {
+    <form class="create-panel loan-form" (ngSubmit)="createLoan()">
+      <div class="create-panel-heading">
+        <div>
+          <p class="eyebrow">CHECK OUT A BOOK</p>
+          <h2>Start a new journey</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Close form"
+          (click)="formOpen.set(false)"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+      <div class="book-form-grid">
+        <label
+          >Book<p-select
+            name="bookId"
+            [options]="availableBookOptions()"
+            optionLabel="displayTitle"
+            optionValue="id"
+            [(ngModel)]="draft.bookId"
+            placeholder="Choose an available book"
+            [filter]="true"
+            fluid
+            required /></label
+        ><label
+          >Member<p-select
+            name="memberId"
+            [options]="activeMemberOptions()"
+            optionLabel="displayName"
+            optionValue="id"
+            [(ngModel)]="draft.memberId"
+            placeholder="Choose a member"
+            [filter]="true"
+            fluid
+            required /></label
+        ><label
+          >Loan date<input
+            name="loanDate"
+            [(ngModel)]="draft.loanDate"
+            type="date"
+            required /></label
+        ><label
+          >Due date<input
+            name="dueDate"
+            [(ngModel)]="draft.dueDate"
+            type="date"
+            [min]="draft.loanDate"
+            required
+        /></label>
+      </div>
+      <div class="form-actions">
+        <p-button
+          label="Confirm loan"
+          icon="pi pi-check"
+          type="submit"
+          [disabled]="!draft.bookId || !draft.memberId || draft.dueDate <= draft.loanDate"
+        /><button type="button" class="quiet-button" (click)="formOpen.set(false)">Cancel</button>
+      </div>
+    </form>
+  }
+  <div class="loan-summary">
+    <div>
+      <span class="summary-dot summary-active"></span><strong>{{ count(LoanStatus.Active) }}</strong
+      ><small>Active</small>
+    </div>
+    <div>
+      <span class="summary-dot summary-overdue"></span
+      ><strong>{{ count(LoanStatus.Overdue) }}</strong
+      ><small>Overdue</small>
+    </div>
+    <div>
+      <span class="summary-dot summary-returned"></span
+      ><strong>{{ count(LoanStatus.Returned) }}</strong
+      ><small>Returned</small>
+    </div>
+    <div class="loan-summary-caption">{{ totalCount() }} records in all</div>
+  </div>
+  <section class="surface-section table-section">
+    <div class="table-heading">
+      <div>
+        <p class="eyebrow">THE LOAN REGISTER</p>
+        <h2>Recent loans</h2>
+      </div>
+      <label class="filter-select"
+        ><span>SHOW</span
+        ><p-select
+          [options]="statusOptions"
+          [ngModel]="filter() || null"
+          (ngModelChange)="setFilter($event)"
+          placeholder="All statuses"
+          [showClear]="true"
+          aria-label="Filter loans by status"
+          fluid
+      /></label>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>BOOK & READER</th>
+            <th>CHECKED OUT</th>
+            <th>DUE DATE</th>
+            <th>STATUS</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of loans(); track loan.id) {
+            <tr>
+              <td>
+                <div class="loan-book-cell">
+                  <span class="loan-book-icon"><i class="pi pi-book"></i></span
+                  ><span
+                    ><strong>{{ loan.book.title }}</strong
+                    ><small>{{ loan.member.firstName }} {{ loan.member.lastName }}</small></span
+                  >
+                </div>
+              </td>
+              <td>{{ loan.loanDate | dateOnly }}</td>
+              <td>{{ loan.dueDate | dateOnly }}</td>
+              <td>
+                <span
+                  class="status-pill"
+                  [class.status-active]="loan.status === LoanStatus.Active"
+                  [class.status-overdue]="loan.status === LoanStatus.Overdue"
+                  [class.status-returned]="loan.status === LoanStatus.Returned"
+                  ><i></i>{{ loan.status | loanStatus }}</span
+                >
+              </td>
+              <td>
+                @if (loan.status !== LoanStatus.Returned) {
+                  <button class="return-button" (click)="returnLoan(loan)">
+                    <i class="pi pi-replay"></i> Return
+                  </button>
+                } @else {
+                  <span class="returned-date">{{ loan.returnDate | dateOnly }}</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">
+                <app-empty-state
+                  class="table-empty"
+                  iconClass="pi pi-inbox"
+                  title="No loans to show"
+                  description="New loans will appear here."
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="catalog-footer">
+      <span>{{ totalCount() }} loan records</span>
+      <app-pagination
+        [currentPage]="page()"
+        [totalPages]="totalPages()"
+        (pageChange)="changePage($event)"
+      />
+    </div>
+  </section>
+</section>

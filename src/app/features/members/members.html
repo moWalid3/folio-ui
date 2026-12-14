@@ -1,0 +1,193 @@
+<section class="page-content members-page">
+  <app-page-heading
+    eyebrow="THE PEOPLE WHO MAKE A LIBRARY"
+    title="Our readers"
+    caption="A good story is even better when it finds the right person."
+  >
+    <p-button
+      [label]="inviteOpen() ? 'Close invite' : 'Invite librarian'"
+      [icon]="inviteOpen() ? 'pi pi-times' : 'pi pi-user-plus'"
+      (onClick)="inviteOpen.update((value) => !value)"
+    />
+  </app-page-heading>
+  @if (error()) {
+    <app-inline-alert [message]="error()" />
+  }
+  @if (inviteOpen()) {
+    <form class="create-panel" (ngSubmit)="inviteLibrarian()">
+      <div class="create-panel-heading">
+        <div>
+          <p class="eyebrow">STAFF ACCESS</p>
+          <h2>Invite a librarian</h2>
+        </div>
+      </div>
+      <div class="book-form-grid">
+        <label
+          >Email address<input
+            pInputText
+            name="inviteEmail"
+            [(ngModel)]="inviteEmail"
+            type="email"
+            maxlength="300"
+            required
+            placeholder="colleague@library.org" /></label
+        ><label
+          >Temporary password<input
+            pInputText
+            name="invitePassword"
+            [(ngModel)]="invitePassword"
+            type="password"
+            required
+            minlength="6"
+            placeholder="Use a strong password"
+        /></label>
+      </div>
+      <p class="password-hint">
+        <i class="pi pi-info-circle"></i> Include uppercase and lowercase letters, a number, and a
+        symbol.
+      </p>
+      <div class="form-actions">
+        <p-button
+          label="Create account"
+          icon="pi pi-user-plus"
+          type="submit"
+          [disabled]="!inviteEmail || !passwordValid()"
+        />
+      </div>
+    </form>
+  }
+  <div class="member-toolbar-note">
+    <span class="results-note"><i class="pi pi-circle-fill"></i> Active and inactive accounts</span
+    ><span class="results-note"><i class="pi pi-list"></i> {{ totalCount() }} reader accounts</span>
+  </div>
+  <section class="surface-section table-section">
+    <div class="table-heading">
+      <div>
+        <p class="eyebrow">MEMBER DIRECTORY</p>
+        <h2>Readers</h2>
+      </div>
+      <span class="directory-summary">{{ filteredMembers().length }} shown</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>READER</th>
+            <th>MEMBER ID</th>
+            <th>ACCOUNT</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (member of filteredMembers(); track member.id) {
+            <tr>
+              <td>
+                <div class="member-cell">
+                  <span class="member-avatar" [class]="'member-avatar avatar-' + (member.id % 5)"
+                    >{{ member.firstName[0] }}{{ member.lastName[0] }}</span
+                  ><span
+                    ><strong>{{ member.firstName }} {{ member.lastName }}</strong
+                    ><small>Library member</small></span
+                  >
+                </div>
+              </td>
+              <td>
+                <span class="member-id">#{{ member.id.toString().padStart(5, '0') }}</span>
+              </td>
+              <td>
+                <span
+                  class="status-pill"
+                  [class.status-active]="member.isActive"
+                  [class.status-returned]="!member.isActive"
+                  ><i></i>{{ member.isActive ? 'Active' : 'Inactive' }}</span
+                >
+              </td>
+              <td>
+                <button class="member-action restore-action" (click)="editMember(member)">
+                  <i class="pi pi-pencil"></i> Edit</button
+                ><button
+                  class="member-action"
+                  [class.restore-action]="!member.isActive"
+                  (click)="toggleMember(member)"
+                >
+                  <i [class]="member.isActive ? 'pi pi-user-minus' : 'pi pi-user-plus'"></i
+                  >{{ member.isActive ? 'Deactivate' : 'Restore' }}
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">
+                <app-empty-state
+                  class="table-empty"
+                  iconClass="pi pi-users"
+                  title="No readers found"
+                  description="Try searching another name."
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="catalog-footer">
+      <span>{{ totalCount() }} reader accounts</span>
+      <app-pagination
+        [currentPage]="page()"
+        [totalPages]="totalPages()"
+        (pageChange)="changePage($event)"
+      />
+    </div>
+  </section>
+  <p class="directory-note">
+    <i class="pi pi-shield"></i> Deactivation is reversible. Members with unreturned loans can’t be
+    deactivated.
+  </p>
+  @if (editingMember()) {
+    <div
+      class="form-backdrop"
+      (click)="editingMember.set(null)"
+      (keydown.escape)="editingMember.set(null)"
+    >
+      <form class="admin-form-dialog" (click)="$event.stopPropagation()" (ngSubmit)="saveMember()">
+        <div class="create-panel-heading">
+          <div>
+            <p class="eyebrow">MEMBER #{{ editingMember()!.id }}</p>
+            <h2>Update reader name</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Close form"
+            (click)="editingMember.set(null)"
+          >
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+        <div class="book-form-grid">
+          <label
+            >First name<input
+              pInputText
+              name="firstName"
+              [(ngModel)]="memberDraft.firstName"
+              maxlength="50"
+              required /></label
+          ><label
+            >Last name<input
+              pInputText
+              name="lastName"
+              [(ngModel)]="memberDraft.lastName"
+              maxlength="50"
+              required
+          /></label>
+        </div>
+        <div class="form-actions">
+          <p-button label="Save changes" icon="pi pi-check" type="submit" />
+          <button type="button" class="quiet-button" (click)="editingMember.set(null)">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

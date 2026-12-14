@@ -1,0 +1,310 @@
+<section class="page-content admin-catalog-page">
+  <app-page-heading
+    eyebrow="A WELL-KEPT LIBRARY STARTS HERE"
+    title="Catalog desk"
+    caption="Keep the shelves, stories, and people in good order."
+  />
+  @if (error()) {
+    <app-inline-alert [message]="error()" />
+  }
+  <div class="admin-tabs" role="tablist" aria-label="Catalog records">
+    <button
+      role="tab"
+      [attr.aria-selected]="tab() === 'books'"
+      [class.admin-tab-active]="tab() === 'books'"
+      (click)="tab.set('books')"
+    >
+      <i class="pi pi-book"></i> Books <span>{{ bookCount() }}</span>
+    </button>
+    <button
+      role="tab"
+      [attr.aria-selected]="tab() === 'authors'"
+      [class.admin-tab-active]="tab() === 'authors'"
+      (click)="tab.set('authors')"
+    >
+      <i class="pi pi-pen-to-square"></i> Authors <span>{{ authors().length }}</span>
+    </button>
+    <button
+      role="tab"
+      [attr.aria-selected]="tab() === 'categories'"
+      [class.admin-tab-active]="tab() === 'categories'"
+      (click)="tab.set('categories')"
+    >
+      <i class="pi pi-bookmark"></i> Categories <span>{{ categories().length }}</span>
+    </button>
+  </div>
+  @if (tab() === 'books') {
+    <section class="surface-section table-section">
+      <div class="table-heading">
+        <div>
+          <p class="eyebrow">BOOKS & INVENTORY</p>
+          <h2>Manage books</h2>
+        </div>
+        <p-button label="New book" icon="pi pi-plus" (onClick)="openBook()" />
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>TITLE</th>
+              <th>CATEGORY</th>
+              <th>AUTHORS</th>
+              <th>INVENTORY</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (book of books(); track book.id) {
+              <tr>
+                <td>
+                  <strong class="admin-row-title">{{ book.title }}</strong>
+                </td>
+                <td>{{ book.categoryName }}</td>
+                <td>{{ authorNames(book) }}</td>
+                <td>{{ book.availableCopies }} / {{ book.totalCopies }}</td>
+                <td>
+                  <button
+                    class="admin-icon-action"
+                    (click)="openBook(book)"
+                    [attr.aria-label]="'Edit ' + book.title"
+                    title="Edit book"
+                  >
+                    <i class="pi pi-pencil"></i></button
+                  ><button
+                    class="admin-icon-action admin-delete"
+                    (click)="deleteBook(book)"
+                    [attr.aria-label]="'Delete ' + book.title"
+                    title="Delete book"
+                  >
+                    <i class="pi pi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5">
+                  <app-empty-state
+                    class="table-empty"
+                    iconClass="pi pi-book"
+                    title="No books to manage"
+                    description="Catalog records will appear here."
+                  />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="catalog-footer">
+        <span>{{ bookCount() }} books in the catalog</span>
+        <app-pagination
+          [currentPage]="booksPage()"
+          [totalPages]="booksTotalPages()"
+          (pageChange)="changeBooksPage($event)"
+        />
+      </div>
+    </section>
+  } @else if (tab() === 'authors') {
+    <section class="surface-section table-section">
+      <div class="table-heading">
+        <div>
+          <p class="eyebrow">WRITERS & CONTRIBUTORS</p>
+          <h2>Manage authors</h2>
+        </div>
+        <p-button label="New author" icon="pi pi-plus" (onClick)="openAuthor()" />
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>AUTHOR</th>
+              <th>YEAR OF BIRTH</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (author of authors(); track author.id) {
+              <tr>
+                <td>
+                  <strong class="admin-row-title"
+                    >{{ author.firstName }} {{ author.lastName }}</strong
+                  >
+                </td>
+                <td>{{ author.yearOfBirth ?? '—' }}</td>
+                <td>
+                  <button
+                    class="admin-icon-action"
+                    (click)="openAuthor(author)"
+                    [attr.aria-label]="'Edit ' + author.firstName + ' ' + author.lastName"
+                    title="Edit author"
+                  >
+                    <i class="pi pi-pencil"></i></button
+                  ><button
+                    class="admin-icon-action admin-delete"
+                    (click)="deleteAuthor(author)"
+                    [attr.aria-label]="'Delete ' + author.firstName + ' ' + author.lastName"
+                    title="Delete author"
+                  >
+                    <i class="pi pi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3">
+                  <app-empty-state
+                    class="table-empty"
+                    iconClass="pi pi-pen-to-square"
+                    title="No authors to manage"
+                    description="Author records will appear here."
+                  />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  } @else {
+    <section class="surface-section table-section">
+      <div class="table-heading">
+        <div>
+          <p class="eyebrow">A HOME FOR EVERY STORY</p>
+          <h2>Manage categories</h2>
+        </div>
+        <p-button label="New category" icon="pi pi-plus" (onClick)="openCategory()" />
+      </div>
+      <div class="category-admin-grid">
+        @for (category of categories(); track category.id) {
+          <article class="category-admin-item">
+            <span class="category-admin-mark"><i class="pi pi-bookmark"></i></span>
+            <div>
+              <strong>{{ category.name }}</strong><small>Category #{{ category.id }}</small>
+            </div>
+            <button
+              class="admin-icon-action"
+              (click)="openCategory(category)"
+              [attr.aria-label]="'Edit ' + category.name"
+            >
+              <i class="pi pi-pencil"></i></button
+            ><button
+              class="admin-icon-action admin-delete"
+              (click)="deleteCategory(category)"
+              [attr.aria-label]="'Delete ' + category.name"
+            >
+              <i class="pi pi-trash"></i>
+            </button>
+          </article>
+        } @empty {
+          <app-empty-state
+            iconClass="pi pi-bookmark"
+            title="No categories to manage"
+            description="Category records will appear here."
+          />
+        }
+      </div>
+    </section>
+  }
+  @if (formMode()) {
+    <div class="form-backdrop" (click)="closeForm()" (keydown.escape)="closeForm()">
+      <form class="admin-form-dialog" (click)="$event.stopPropagation()" (ngSubmit)="saveRecord()">
+        <div class="create-panel-heading">
+          <div>
+            <p class="eyebrow">{{ formMode() | uppercase }} RECORD</p>
+            <h2>{{ editingId() ? 'Edit record' : 'Add to the catalog' }}</h2>
+          </div>
+          <button type="button" class="icon-button" aria-label="Close form" (click)="closeForm()">
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+        @if (formMode() === 'book') {
+          <div class="book-form-grid">
+            <label
+              >Title<input
+                pInputText
+                name="title"
+                [(ngModel)]="bookDraft.title"
+                required
+                maxlength="200" /></label
+            ><label
+              >Total copies<input
+                pInputText
+                name="copies"
+                [(ngModel)]="bookDraft.totalCopies"
+                type="number"
+                min="0"
+                required /></label
+            ><label
+              >Category<p-select
+                name="categoryId"
+                [options]="categories()"
+                optionLabel="name"
+                optionValue="id"
+                [(ngModel)]="bookDraft.categoryId"
+                placeholder="Choose a category"
+                [filter]="true"
+                fluid
+                required /></label
+            ><label
+              >Authors<p-multiselect
+                name="authorIds"
+                [options]="authorOptions()"
+                optionLabel="displayName"
+                optionValue="id"
+                [(ngModel)]="bookDraft.authorIds"
+                [filter]="true"
+                [maxSelectedLabels]="2"
+                placeholder="Choose authors"
+                fluid
+                required
+            /></label>
+          </div>
+        }
+        @if (formMode() === 'author') {
+          <div class="book-form-grid">
+            <label
+              >First name<input
+                pInputText
+                name="firstName"
+                [(ngModel)]="authorDraft.firstName"
+                required
+                maxlength="50" /></label
+            ><label
+              >Last name<input
+                pInputText
+                name="lastName"
+                [(ngModel)]="authorDraft.lastName"
+                required
+                maxlength="50" /></label
+            ><label
+              >Year of birth<input
+                pInputText
+                name="yearOfBirth"
+                [(ngModel)]="authorDraft.yearOfBirth"
+                type="number"
+                min="-2000"
+                [max]="currentYear"
+                placeholder="Optional"
+            /></label>
+          </div>
+        }
+        @if (formMode() === 'category') {
+          <div class="book-form-grid">
+            <label
+              >Category name<input
+                pInputText
+                name="name"
+                [(ngModel)]="categoryDraft.name"
+                required
+                maxlength="50"
+            /></label>
+          </div>
+        }
+        <div class="form-actions">
+          <p-button label="Save record" icon="pi pi-check" type="submit" />
+          <button type="button" class="quiet-button" (click)="closeForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

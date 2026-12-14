@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0;
+  padding: 11px 13px;
+  color: #96594d;
+  border: 1px solid #e8c9c1;
+  border-radius: 4px;
+  background: #fbefec;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+:host > i {
+  margin-top: 1px;
+}
+
+:host-context(.my-app-dark) {
+  color: #f0c1b6;
+  border-color: #71483f;
+  background: #352723;
+}

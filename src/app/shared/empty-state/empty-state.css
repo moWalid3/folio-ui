@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+  min-height: 130px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--muted);
+  text-align: center;
+}
+
+:host > i {
+  margin-bottom: 3px;
+  color: var(--green);
+  font-size: 21px;
+}
+
+:host > strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+:host > span {
+  font-size: 10px;
+}

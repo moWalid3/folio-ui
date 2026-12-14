@@ -1,8 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from '@openng/optimus-ui/button';
-import { AuthService } from './core/services/auth.service';
-import { ThemeService } from './core/services/theme.service';
+import { AuthService } from './core/services/auth';
+import { ThemeService } from './core/services/theme';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule],

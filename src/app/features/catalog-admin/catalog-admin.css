@@ -1,0 +1,132 @@
+
+.admin-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.admin-tabs button {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  color: var(--muted);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+.admin-tabs button > i {
+  font-size: 12px;
+}
+.admin-tabs button > span {
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  font:
+    9px 'DM Mono',
+    monospace;
+}
+.admin-tabs button.admin-tab-active {
+  color: var(--green-deep);
+  background: var(--green-wash);
+  font-weight: 600;
+}
+.admin-row-title {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+.admin-icon-action {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.admin-icon-action:hover {
+  color: var(--green);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+.admin-icon-action.admin-delete:hover {
+  color: #b35447;
+  border-color: #e7c2ba;
+  background: #faeeeb;
+}
+.category-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px 0 17px;
+}
+.category-admin-item {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.category-admin-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--green);
+  border-radius: 50%;
+  background: var(--green-wash);
+}
+.category-admin-item > div {
+  min-width: 0;
+  flex: 1;
+}
+.category-admin-item strong,
+.category-admin-item small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.category-admin-item strong {
+  color: var(--ink);
+  font-size: 10px;
+}
+.category-admin-item small {
+  margin-top: 4px;
+  color: var(--muted);
+  font:
+    8px 'DM Mono',
+    monospace;
+}
+
+@media (max-width: 760px) {
+  .admin-tabs {
+    gap: 2px;
+  }
+  .admin-tabs button {
+    flex: 1;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 5px;
+    font-size: 9px;
+  }
+  .admin-tabs button > i {
+    display: none;
+  }
+  .category-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

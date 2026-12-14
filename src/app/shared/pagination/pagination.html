@@ -1,0 +1,11 @@
+<p-paginator
+  [first]="currentPage() - 1"
+  [rows]="1"
+  [totalRecords]="totalPages() || 1"
+  [showCurrentPageReport]="true"
+  [showPageLinks]="false"
+  [showFirstLastIcon]="false"
+  currentPageReportTemplate="Page {currentPage} of {totalPages}"
+  (onPageChange)="pageChange.emit(($event.page ?? 0) + 1)"
+  aria-label="Pagination"
+/>

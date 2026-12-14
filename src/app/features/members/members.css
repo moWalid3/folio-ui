@@ -1,0 +1,45 @@
+.member-avatar.avatar-4 {
+  color: #674d72;
+  background: #eee4f1;
+}
+.member-avatar {
+  width: 33px;
+  height: 33px;
+}
+.member-toolbar-note {
+  display: flex;
+  justify-content: space-between;
+  margin: -7px 1px 13px;
+}
+.member-id {
+  color: var(--muted);
+  font:
+    10px 'DM Mono',
+    monospace;
+}
+.member-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  color: #a06254;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.member-action:hover {
+  border-color: color-mix(in srgb, var(--green) 30%, var(--line));
+  background: var(--green-wash);
+}
+.member-action i {
+  font-size: 10px;
+}
+.member-action.restore-action {
+  color: var(--green);
+}
+.member-action + .member-action {
+  margin-left: 2px;
+}

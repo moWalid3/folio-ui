@@ -1,0 +1,91 @@
+<section class="page-content account-page">
+  <app-page-heading
+    eyebrow="A LITTLE SPACE JUST FOR YOU"
+    title="My account"
+    caption="Your reading life, all in one place."
+  />
+  @if (error()) {
+    <app-inline-alert [message]="error()" />
+  }
+  @if (member(); as profile) {
+    <section class="account-profile">
+      <span class="account-avatar">{{ profile.firstName[0] }}{{ profile.lastName[0] }}</span>
+      <div>
+        <p class="eyebrow">MEMBER SINCE YOU JOINED</p>
+        <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+        <span
+          class="status-pill"
+          [class.status-active]="profile.isActive"
+          [class.status-returned]="!profile.isActive"
+          ><i></i>{{ profile.isActive ? 'Active member' : 'Inactive member' }}</span
+        >
+      </div>
+      <div class="account-id">
+        <span>MEMBER ID</span><strong>#{{ profile.id.toString().padStart(5, '0') }}</strong>
+      </div>
+    </section>
+  }
+  <section class="surface-section table-section account-history">
+    <div class="table-heading">
+      <div>
+        <p class="eyebrow">YOUR STORY SO FAR</p>
+        <h2>Loan history</h2>
+      </div>
+      <span class="directory-summary">{{ loans().length }} records</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>BOOK</th>
+            <th>CHECKED OUT</th>
+            <th>DUE DATE</th>
+            <th>RETURNED</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of loans(); track loan.id) {
+            <tr>
+              <td>
+                <div class="loan-book-cell">
+                  <span class="loan-book-icon"><i class="pi pi-book"></i></span
+                  ><span
+                    ><strong>{{ loan.book.title }}</strong
+                    ><small>Loan #{{ loan.id }}</small></span
+                  >
+                </div>
+              </td>
+              <td>{{ loan.loanDate | dateOnly }}</td>
+              <td>{{ loan.dueDate | dateOnly }}</td>
+              <td>{{ loan.returnDate | dateOnly }}</td>
+              <td>
+                <span
+                  class="status-pill"
+                  [class.status-active]="loan.status === 0"
+                  [class.status-overdue]="loan.status === 2"
+                  [class.status-returned]="loan.status === 1"
+                  ><i></i>{{ loan.status | loanStatus }}</span
+                >
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">
+                <app-empty-state
+                  class="table-empty"
+                  iconClass="pi pi-book"
+                  title="No books on your journey yet"
+                  description="Your loan history will appear here."
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="directory-note">
+    <i class="pi pi-info-circle"></i> Need to borrow or return a book? Visit the library front desk.
+  </p>
+</section>
