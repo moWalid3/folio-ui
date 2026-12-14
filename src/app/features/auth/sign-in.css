@@ -128,6 +128,56 @@
   font-size: 11px;
   line-height: 1.6;
 }
+.demo-access {
+  margin: -8px 0 20px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--green) 28%, var(--line));
+  border-left: 3px solid var(--green);
+  border-radius: 4px;
+  background: var(--green-wash);
+}
+.demo-access-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-deep);
+  font-size: 11px;
+}
+.demo-access-heading i {
+  font-size: 13px;
+}
+.demo-access dl {
+  display: grid;
+  gap: 7px;
+  margin: 11px 0 0;
+}
+.demo-access dl > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+}
+.demo-access dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+.demo-access dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 11px;
+}
+.demo-access code {
+  overflow-wrap: normal;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+}
+.demo-access > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
 .auth-form {
   display: grid;
   gap: 15px;

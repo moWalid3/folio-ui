@@ -18,6 +18,25 @@
             : 'Sign in to pick up where your next story begins.'
         }}
       </p>
+      @if (!registering()) {
+        <aside class="demo-access" aria-label="Demo librarian account">
+          <div class="demo-access-heading">
+            <i class="pi pi-id-card" aria-hidden="true"></i>
+            <strong>Explore the librarian demo</strong>
+          </div>
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd><code>librarian@library.local</code></dd>
+            </div>
+            <div>
+              <dt>Password</dt>
+              <dd><code>Pa$$w0rd</code></dd>
+            </div>
+          </dl>
+          <p>Shared demo account. Changes are visible to other visitors.</p>
+        </aside>
+      }
       <form class="auth-form" (ngSubmit)="submit()">
         @if (registering()) {
           <div class="name-fields">
