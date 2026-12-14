@@ -1,3 +1,109 @@
-<p-button label="Check" />
-
-<router-outlet />
+<div class="app-frame">
+  <aside class="sidebar" [class.sidebar-open]="menuOpen()">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Folio home">
+      <span class="brand-mark"><i class="pi pi-book"></i></span>
+      <span class="brand-name">folio<span>.</span><small>LIBRARY SYSTEM</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a
+        routerLink="/"
+        routerLinkActive="nav-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+        ><i class="pi pi-th-large"></i><span>Overview</span></a
+      >
+      <a routerLink="/catalog" routerLinkActive="nav-active" (click)="closeMenu()"
+        ><i class="pi pi-book"></i><span>Book catalog</span></a
+      >
+      @if (auth.isLibrarian()) {
+        <a routerLink="/catalog-admin" routerLinkActive="nav-active" (click)="closeMenu()"
+          ><i class="pi pi-sliders-h"></i><span>Catalog desk</span></a
+        >
+      }
+      @if (auth.isLibrarian()) {
+        <a routerLink="/loans" routerLinkActive="nav-active" (click)="closeMenu()"
+          ><i class="pi pi-arrow-right-arrow-left"></i><span>Circulation</span></a
+        >
+        <a routerLink="/members" routerLinkActive="nav-active" (click)="closeMenu()"
+          ><i class="pi pi-users"></i><span>Members</span></a
+        >
+      } @else if (auth.role() === 'Member') {
+        <a routerLink="/my-account" routerLinkActive="nav-active" (click)="closeMenu()"
+          ><i class="pi pi-user"></i><span>My account</span></a
+        >
+      }
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note">
+        <span class="side-note-icon"><i class="pi pi-sparkles"></i></span>
+        <div>
+          <strong>A quieter kind<br />of productivity.</strong
+          ><small>Make room for good stories.</small>
+        </div>
+      </div>
+      <div class="profile-row">
+        <span class="profile-avatar">{{
+          auth.claims()?.email?.slice(0, 1)?.toUpperCase() || 'G'
+        }}</span>
+        <span class="profile-copy"
+          ><strong>{{ auth.claims()?.email || 'Guest reader' }}</strong
+          ><small>{{ auth.isAuthenticated() ? roleLabel() : 'Browsing publicly' }}</small></span
+        >
+        @if (auth.isAuthenticated()) {
+          <button
+            class="icon-button profile-action"
+            aria-label="Sign out"
+            title="Sign out"
+            (click)="auth.logout()"
+          >
+            <i class="pi pi-sign-out"></i>
+          </button>
+        } @else {
+          <a
+            class="icon-button profile-action"
+            routerLink="/sign-in"
+            aria-label="Sign in"
+            title="Sign in"
+            ><i class="pi pi-sign-in"></i
+          ></a>
+        }
+      </div>
+    </div>
+  </aside>
+  @if (menuOpen()) {
+    <button class="mobile-scrim" aria-label="Close navigation" (click)="closeMenu()"></button>
+  }
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-leading">
+        <button
+          class="icon-button menu-button"
+          aria-label="Open navigation"
+          (click)="menuOpen.set(true)"
+        >
+          <i class="pi pi-bars"></i>
+        </button>
+        <span class="breadcrumb"
+          >Library <i class="pi pi-angle-right"></i> <strong>Workspace</strong></span
+        >
+      </div>
+      <div class="topbar-actions">
+        <span class="today-label"><i class="pi pi-calendar"></i> {{ todayLabel }}</span>
+        <span class="topbar-divider"></span>
+        <button
+          class="icon-button theme-toggle"
+          [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+          [title]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+          (click)="theme.toggle()"
+        >
+          <i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
+        </button>
+        <a class="help-link" routerLink="/catalog"
+          ><i class="pi pi-question-circle"></i><span>Help desk</span></a
+        >
+      </div>
+    </header>
+    <router-outlet />
+  </main>
+</div>
